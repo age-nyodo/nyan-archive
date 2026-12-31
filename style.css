@@ -15,8 +15,13 @@ body {
   margin: 0;
   background: #fbfcff;
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont,
-    "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    Meiryo,
+    sans-serif;
 }
 
 main {
@@ -25,7 +30,9 @@ main {
   padding: 38px 0 72px;
 }
 
-/* HEADER */
+/* =========================
+   HEADER
+========================= */
 
 header {
   display: flex;
@@ -48,7 +55,13 @@ header {
   text-decoration: none;
 }
 
-/* HOME PHOTO */
+.home-link:hover {
+  color: var(--blue);
+}
+
+/* =========================
+   HOME
+========================= */
 
 .header-photo {
   display: block;
@@ -59,8 +72,6 @@ header {
   margin-bottom: 38px;
 }
 
-/* HOME TITLE */
-
 h1 {
   margin: 0 0 42px;
   color: var(--blue);
@@ -70,8 +81,6 @@ h1 {
   font-weight: 800;
   text-align: center;
 }
-
-/* HOME MENU */
 
 nav {
   display: grid;
@@ -91,8 +100,10 @@ a.item {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  transition: border-color .18s ease,
-    transform .18s ease, background .18s ease;
+  transition:
+    border-color .18s ease,
+    transform .18s ease,
+    background .18s ease;
 }
 
 a.item:hover {
@@ -119,7 +130,9 @@ a.item:hover {
   font-size: 17px;
 }
 
-/* PROFILE */
+/* =========================
+   PROFILE TITLE
+========================= */
 
 .profile-title {
   margin: 0 0 42px;
@@ -130,6 +143,10 @@ a.item:hover {
   font-weight: 800;
   text-align: left;
 }
+
+/* =========================
+   PROFILE SECTIONS
+========================= */
 
 .profile-section {
   margin-bottom: 42px;
@@ -143,7 +160,9 @@ a.item:hover {
   letter-spacing: .07em;
 }
 
-/* PROFILE CARD */
+/* =========================
+   PROFILE CARD
+========================= */
 
 .profile-card {
   padding: 8px 22px;
@@ -151,6 +170,10 @@ a.item:hover {
   border-radius: 22px;
   background: #fff;
 }
+
+/* =========================
+   BASIC PROFILE
+========================= */
 
 .profile-row {
   display: grid;
@@ -189,7 +212,9 @@ a.item:hover {
   font-weight: 400;
 }
 
-/* PERSONAL */
+/* =========================
+   PERSONAL
+========================= */
 
 .personal-grid {
   display: grid;
@@ -208,12 +233,14 @@ a.item:hover {
   background: #fff;
 }
 
-/* SOCIAL NETWORK */
+/* =========================
+   SOCIAL NETWORK
+========================= */
 
 .sns-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 .sns-icon {
@@ -233,8 +260,9 @@ a.item:hover {
 
 .sns-icon img {
   display: block;
-  width: 21px;
-  height: 21px;
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
 }
 
 .sns-icon small {
@@ -249,7 +277,9 @@ a.sns-icon:hover {
   transform: translateY(-2px);
 }
 
-/* CAREER */
+/* =========================
+   CAREER
+========================= */
 
 .career-row,
 .achievement-row {
@@ -272,7 +302,9 @@ a.sns-icon:hover {
   line-height: 1.7;
 }
 
-/* BOTTOM */
+/* =========================
+   PROFILE BOTTOM
+========================= */
 
 .profile-bottom {
   padding-top: 24px;
@@ -287,9 +319,12 @@ a.sns-icon:hover {
   text-decoration: none;
 }
 
-/* MOBILE */
+/* =========================
+   MOBILE
+========================= */
 
 @media (max-width: 560px) {
+
   main {
     padding-top: 24px;
   }
