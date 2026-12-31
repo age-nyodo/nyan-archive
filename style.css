@@ -15,13 +15,8 @@ body {
   margin: 0;
   background: #fbfcff;
   color: var(--ink);
-  font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    "Hiragino Kaku Gothic ProN",
-    "Yu Gothic",
-    Meiryo,
-    sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
 }
 
 main {
@@ -51,10 +46,6 @@ header {
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
-}
-
-.home-link:hover {
-  color: var(--blue);
 }
 
 /* HOME PHOTO */
@@ -100,10 +91,8 @@ a.item {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  transition:
-    border-color .18s ease,
-    transform .18s ease,
-    background .18s ease;
+  transition: border-color .18s ease,
+    transform .18s ease, background .18s ease;
 }
 
 a.item:hover {
@@ -130,7 +119,7 @@ a.item:hover {
   font-size: 17px;
 }
 
-/* PROFILE TITLE */
+/* PROFILE */
 
 .profile-title {
   margin: 0 0 42px;
@@ -141,8 +130,6 @@ a.item:hover {
   font-weight: 800;
   text-align: left;
 }
-
-/* PROFILE SECTIONS */
 
 .profile-section {
   margin-bottom: 42px;
@@ -156,7 +143,7 @@ a.item:hover {
   letter-spacing: .07em;
 }
 
-/* PROFILE CARDS */
+/* PROFILE CARD */
 
 .profile-card {
   padding: 8px 22px;
@@ -164,8 +151,6 @@ a.item:hover {
   border-radius: 22px;
   background: #fff;
 }
-
-/* BASIC PROFILE */
 
 .profile-row {
   display: grid;
@@ -181,7 +166,6 @@ a.item:hover {
 
 .profile-row span,
 .personal-item span,
-.favorite-item span,
 .career-row > span,
 .achievement-row span {
   color: var(--muted);
@@ -192,7 +176,6 @@ a.item:hover {
 
 .profile-row strong,
 .personal-item strong,
-.favorite-item strong,
 .career-row strong,
 .achievement-row strong {
   color: var(--ink);
@@ -204,43 +187,6 @@ a.item:hover {
   color: var(--muted);
   font-size: 11px;
   font-weight: 400;
-}
-
-/* SNS LINKS */
-
-.profile-caption {
-  margin: 22px 0 12px;
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: .12em;
-}
-
-.sns-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-bottom: 12px;
-}
-
-.sns-icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #fff;
-  color: var(--blue);
-  font-size: 11px;
-  font-weight: 800;
-  text-decoration: none;
-  transition: .18s ease;
-}
-
-.sns-icon:hover {
-  border-color: #b9c8ff;
-  background: var(--pale);
 }
 
 /* PERSONAL */
@@ -262,15 +208,45 @@ a.item:hover {
   background: #fff;
 }
 
-.favorite-item {
+/* SOCIAL NETWORK */
+
+.sns-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sns-icon {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  margin-top: 12px;
-  padding: 18px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 54px;
+  height: 54px;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: 16px;
   background: #fff;
+  text-decoration: none;
+  transition: .18s ease;
+}
+
+.sns-icon img {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+
+.sns-icon small {
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+a.sns-icon:hover {
+  border-color: #b9c8ff;
+  background: var(--pale);
+  transform: translateY(-2px);
 }
 
 /* CAREER */
@@ -296,7 +272,7 @@ a.item:hover {
   line-height: 1.7;
 }
 
-/* BOTTOM LINK */
+/* BOTTOM */
 
 .profile-bottom {
   padding-top: 24px;
