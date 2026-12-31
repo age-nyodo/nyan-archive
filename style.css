@@ -1,62 +1,130 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NYAN ARCHIVE</title>
-<link rel="stylesheet" href="style.css">
-</head>
+:root {
+  --blue: #456EF0;
+  --ink: #263451;
+  --muted: #8792a8;
+  --line: #e8edfa;
+  --pale: #f5f7ff;
+}
 
-<body>
-<main>
+* {
+  box-sizing: border-box;
+}
 
-  <div class="brand">NYAN ARCHIVE</div>
+body {
+  margin: 0;
+  background: #fbfcff;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
 
-  <!-- ヘッダー写真 -->
-  <img
-    class="header-photo"
-    src="images/header/header.jpeg"
-    alt="Nyan"
-  >
+main {
+  width: min(880px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 38px 0 72px;
+}
 
-  <!-- タイトル -->
-  <h1>NYAN<br>ARCHIVE</h1>
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
 
-  <!-- メニュー -->
-  <nav aria-label="Archive">
+.brand {
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
 
-    <a class="item" href="#">
-      <span class="item-name">PROFILE</span>
-      <span class="arrow">›</span>
-    </a>
+/* ヘッダー写真：全体を表示 */
+.header-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 22px;
+  margin-bottom: 38px;
+}
 
-    <a class="item" href="#">
-      <span class="item-name">TOURNAMENTS</span>
-      <span class="arrow">›</span>
-    </a>
+h1 {
+  margin: 0 0 42px;
+  color: var(--blue);
+  font-size: clamp(36px, 7vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  font-weight: 800;
+  text-align: center;
+}
 
-    <a class="item" href="#">
-      <span class="item-name">STREAM ARCHIVE</span>
-      <span class="arrow">›</span>
-    </a>
+nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
 
-    <a class="item" href="#">
-      <span class="item-name">SOCIAL ARCHIVE</span>
-      <span class="arrow">›</span>
-    </a>
+a.item {
+  min-height: 92px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: border-color .18s ease,
+    transform .18s ease, background .18s ease;
+}
 
-    <a class="item" href="#">
-      <span class="item-name">MEDIA ARCHIVE</span>
-      <span class="arrow">›</span>
-    </a>
+a.item:hover {
+  border-color: #b9c8ff;
+  background: #fcfdff;
+  transform: translateY(-2px);
+}
 
-    <a class="item" href="#">
-      <span class="item-name">RELATIONSHIPS</span>
-      <span class="arrow">›</span>
-    </a>
+.item-name {
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: .045em;
+}
 
-  </nav>
+.arrow {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--pale);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
 
-</main>
-</body>
-</html>
+@media (max-width: 560px) {
+  main {
+    padding-top: 24px;
+  }
+
+  header {
+    margin-bottom: 22px;
+  }
+
+  .header-photo {
+    border-radius: 18px;
+    margin-bottom: 32px;
+  }
+
+  nav {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  a.item {
+    min-height: 78px;
+    border-radius: 19px;
+  }
+}
