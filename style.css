@@ -1,3 +1,4 @@
+
 :root {
   --blue: #456EF0;
   --ink: #263451;
@@ -14,8 +15,13 @@ body {
   margin: 0;
   background: #fbfcff;
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont,
-    "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    Meiryo,
+    sans-serif;
 }
 
 main {
@@ -23,6 +29,8 @@ main {
   margin: 0 auto;
   padding: 38px 0 72px;
 }
+
+/* HEADER */
 
 header {
   display: flex;
@@ -38,7 +46,19 @@ header {
   letter-spacing: .12em;
 }
 
-/* ヘッダー写真：全体を表示 */
+.home-link {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-link:hover {
+  color: var(--blue);
+}
+
+/* HOME PHOTO */
+
 .header-photo {
   display: block;
   width: 100%;
@@ -47,6 +67,8 @@ header {
   border-radius: 22px;
   margin-bottom: 38px;
 }
+
+/* HOME TITLE */
 
 h1 {
   margin: 0 0 42px;
@@ -57,6 +79,8 @@ h1 {
   font-weight: 800;
   text-align: center;
 }
+
+/* HOME MENU */
 
 nav {
   display: grid;
@@ -76,8 +100,10 @@ a.item {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  transition: border-color .18s ease,
-    transform .18s ease, background .18s ease;
+  transition:
+    border-color .18s ease,
+    transform .18s ease,
+    background .18s ease;
 }
 
 a.item:hover {
@@ -104,39 +130,7 @@ a.item:hover {
   font-size: 17px;
 }
 
-@media (max-width: 560px) {
-  main {
-    padding-top: 24px;
-  }
-
-  header {
-    margin-bottom: 22px;
-  }
-
-  .header-photo {
-    border-radius: 18px;
-    margin-bottom: 32px;
-  }
-
-  nav {
-    grid-template-columns: 1fr;
-    gap: 11px;
-  }
-
-  a.item {
-    min-height: 78px;
-    border-radius: 19px;
-  }
-}
-
-/* PROFILE */
-
-.home-link {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none;
-}
+/* PROFILE TITLE */
 
 .profile-title {
   margin: 0 0 42px;
@@ -147,6 +141,8 @@ a.item:hover {
   font-weight: 800;
   text-align: left;
 }
+
+/* PROFILE SECTIONS */
 
 .profile-section {
   margin-bottom: 42px;
@@ -160,6 +156,8 @@ a.item:hover {
   letter-spacing: .07em;
 }
 
+/* PROFILE CARDS */
+
 .profile-card {
   padding: 8px 22px;
   border: 1px solid var(--line);
@@ -167,9 +165,11 @@ a.item:hover {
   background: #fff;
 }
 
+/* BASIC PROFILE */
+
 .profile-row {
   display: grid;
-  grid-template-columns: 125px 1fr;
+  grid-template-columns: 125px minmax(0, 1fr);
   gap: 12px;
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
@@ -206,6 +206,8 @@ a.item:hover {
   font-weight: 400;
 }
 
+/* SNS LINKS */
+
 .profile-caption {
   margin: 22px 0 12px;
   color: var(--muted);
@@ -218,6 +220,7 @@ a.item:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  padding-bottom: 12px;
 }
 
 .sns-icon {
@@ -227,12 +230,20 @@ a.item:hover {
   height: 42px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: white;
+  background: #fff;
   color: var(--blue);
   font-size: 11px;
   font-weight: 800;
   text-decoration: none;
+  transition: .18s ease;
 }
+
+.sns-icon:hover {
+  border-color: #b9c8ff;
+  background: var(--pale);
+}
+
+/* PERSONAL */
 
 .personal-grid {
   display: grid;
@@ -244,7 +255,11 @@ a.item:hover {
   display: flex;
   flex-direction: column;
   gap: 9px;
+  min-width: 0;
   padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
 }
 
 .favorite-item {
@@ -253,12 +268,17 @@ a.item:hover {
   gap: 9px;
   margin-top: 12px;
   padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
 }
+
+/* CAREER */
 
 .career-row,
 .achievement-row {
   display: grid;
-  grid-template-columns: 90px 1fr;
+  grid-template-columns: 90px minmax(0, 1fr);
   gap: 12px;
   padding: 17px 0;
   border-bottom: 1px solid var(--line);
@@ -273,7 +293,10 @@ a.item:hover {
   margin: 6px 0 0;
   color: var(--muted);
   font-size: 11px;
+  line-height: 1.7;
 }
+
+/* BOTTOM LINK */
 
 .profile-bottom {
   padding-top: 24px;
@@ -288,7 +311,32 @@ a.item:hover {
   text-decoration: none;
 }
 
+/* MOBILE */
+
 @media (max-width: 560px) {
+  main {
+    padding-top: 24px;
+  }
+
+  header {
+    margin-bottom: 22px;
+  }
+
+  .header-photo {
+    border-radius: 18px;
+    margin-bottom: 32px;
+  }
+
+  nav {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  a.item {
+    min-height: 78px;
+    border-radius: 19px;
+  }
+
   .profile-title {
     margin-bottom: 34px;
   }
@@ -303,7 +351,7 @@ a.item:hover {
   }
 
   .profile-row {
-    grid-template-columns: 105px 1fr;
+    grid-template-columns: 105px minmax(0, 1fr);
   }
 
   .personal-grid {
@@ -312,5 +360,10 @@ a.item:hover {
 
   .personal-item {
     padding: 15px;
+  }
+
+  .career-row,
+  .achievement-row {
+    grid-template-columns: 76px minmax(0, 1fr);
   }
 }
