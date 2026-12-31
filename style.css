@@ -1,1 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYAN ARCHIVE</title>
+<link rel="stylesheet" href="style.css">
+</head>
 
+<body>
+<main>
+
+  <div class="brand">NYAN ARCHIVE</div>
+
+  <!-- ヘッダー写真 -->
+  <img
+    class="header-photo"
+    src="images/header/header.jpeg"
+    alt="Nyan"
+  >
+
+  <!-- タイトル -->
+  <h1>NYAN<br>ARCHIVE</h1>
+
+  <!-- メニュー -->
+  <nav aria-label="Archive">
+
+    <a class="item" href="#">
+      <span class="item-name">PROFILE</span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="item" href="#">
+      <span class="item-name">TOURNAMENTS</span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="item" href="#">
+      <span class="item-name">STREAM ARCHIVE</span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="item" href="#">
+      <span class="item-name">SOCIAL ARCHIVE</span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="item" href="#">
+      <span class="item-name">MEDIA ARCHIVE</span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="item" href="#">
+      <span class="item-name">RELATIONSHIPS</span>
+      <span class="arrow">›</span>
+    </a>
+
+  </nav>
+
+</main>
+</body>
+</html>
