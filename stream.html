@@ -1,450 +1,57 @@
-
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STREAM ARCHIVE | NYAN ARCHIVE</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STREAM ARCHIVE | NYAN ARCHIVE</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-<main>
-
-  <header>
-    <div class="brand">NYAN ARCHIVE</div>
-    <a class="home-link" href="index.html">HOME</a>
-  </header>
-
-  <h1 class="profile-title">STREAM ARCHIVE</h1>
-
-  <p class="stream-intro">
-    Nyan's streaming archive and appearances.
-  </p>
-
-  <div class="stream-tabs" role="tablist" aria-label="配信の種類">
-    <button class="stream-tab active" type="button"
-      data-tab="nyan" role="tab" aria-selected="true">
-      NYAN STREAM
-    </button>
-    <button class="stream-tab" type="button"
-      data-tab="about" role="tab" aria-selected="false">
-      ABOUT NYAN
-    </button>
-  </div>
-
-  <section class="stream-search">
-
-    <label class="stream-search-label" for="stream-search-input">
-      SEARCH
-    </label>
-
-    <input
-      id="stream-search-input"
-      class="stream-search-input"
-      type="search"
-      placeholder="タイトル・話者・内容を検索"
-      autocomplete="off"
-    >
-
-    <div class="stream-filter-heading">
-      <span>TAG</span>
-      <button id="clear-tags" class="clear-tags" type="button">
-        CLEAR
-      </button>
-    </div>
-
-    <div id="tag-list" class="stream-tag-list">
-      <span class="tag-empty">タグはまだありません</span>
-    </div>
-
-    <div class="stream-sort-row">
-      <span class="stream-sort-label">DATE</span>
-      <div class="sort-buttons">
-        <button class="sort-button active" type="button" data-sort="desc">
-          NEWEST
-        </button>
-        <button class="sort-button" type="button" data-sort="asc">
-          OLDEST
-        </button>
-      </div>
-    </div>
-
-  </section>
-
-  <div class="stream-result-heading">
-    <span id="result-category">NYAN STREAM</span>
-    <span id="result-count">0 RECORDS</span>
-  </div>
-
-  <section id="stream-list" class="stream-list" aria-live="polite">
-    <div class="stream-empty">
-      <span class="stream-empty-mark">STREAM ARCHIVE</span>
-      <p>配信記録はまだ登録されていません。</p>
-    </div>
-  </section>
-
-  <div class="profile-bottom">
-    <a href="index.html">← BACK TO HOME</a>
-  </div>
-
-</main>
-
-<script>
-/* =========================================
-   STREAM DATA
-   配信記録はここに追加していく
-========================================= */
-
-const streamData = [
-
-  /*
-  記入例：
-
-  {
-    type: "nyan",
-    date: "2026-12-30",
-    title: "配信タイトル",
-    speaker: "Nyan",
-    platform: "YouTube",
-    url: "https://www.youtube.com/",
-    tags: ["Nyan", "Atto", "AXIZ WAVE", "雑談", "コラボ"]
-  },
-
-  {
-    type: "about",
-    date: "2026-12-30",
-    title: "配信タイトル",
-    speaker: "配信者名",
-    platform: "bilibili",
-    url: "https://www.bilibili.com/",
-    tags: ["Nyan", "配信者名", "AXIZ WAVE", "雑談"]
-  }
-
-  type:
-    "nyan"   = Nyan本人の配信
-    "about"  = 他の人の配信でNyanに言及
-
-  date:
-    YYYY-MM-DD 形式
-
-  tags:
-    人物名・チーム名・大会名・話題など自由に追加可能
-  */
-
-];
-
-
-/* =========================================
-   STATE
-========================================= */
-
-let currentTab = "nyan";
-let currentSort = "desc";
-
-const selectedTags = {
-  nyan: new Set(),
-  about: new Set()
-};
-
-const searchWords = {
-  nyan: "",
-  about: ""
-};
-
-
-/* =========================================
-   ELEMENTS
-========================================= */
-
-const searchInput = document.getElementById("stream-search-input");
-const tagList = document.getElementById("tag-list");
-const streamList = document.getElementById("stream-list");
-const resultCategory = document.getElementById("result-category");
-const resultCount = document.getElementById("result-count");
-
-
-/* =========================================
-   TAB
-========================================= */
-
-document.querySelectorAll(".stream-tab").forEach(button => {
-  button.addEventListener("click", () => {
-    currentTab = button.dataset.tab;
-
-    document.querySelectorAll(".stream-tab").forEach(tab => {
-      const active = tab.dataset.tab === currentTab;
-      tab.classList.toggle("active", active);
-      tab.setAttribute("aria-selected", String(active));
-    });
-
-    searchInput.value = searchWords[currentTab];
-
-    render();
-  });
-});
-
-
-/* =========================================
-   SEARCH
-========================================= */
-
-searchInput.addEventListener("input", () => {
-  searchWords[currentTab] = searchInput.value;
-  render();
-});
-
-
-/* =========================================
-   SORT
-========================================= */
-
-document.querySelectorAll(".sort-button").forEach(button => {
-  button.addEventListener("click", () => {
-    currentSort = button.dataset.sort;
-
-    document.querySelectorAll(".sort-button").forEach(sortButton => {
-      sortButton.classList.toggle(
-        "active",
-        sortButton.dataset.sort === currentSort
-      );
-    });
-
-    render();
-  });
-});
-
-
-/* =========================================
-   TAG FILTER
-========================================= */
-
-document.getElementById("clear-tags").addEventListener("click", () => {
-  selectedTags[currentTab].clear();
-  render();
-});
-
-
-function getAvailableTags() {
-  const tags = new Set();
-
-  streamData
-    .filter(item => item.type === currentTab)
-    .forEach(item => {
-      (item.tags || []).forEach(tag => tags.add(tag));
-    });
-
-  return [...tags].sort((a, b) => a.localeCompare(b, "ja"));
-}
-
-
-function renderTags() {
-  const tags = getAvailableTags();
-  const selected = selectedTags[currentTab];
-
-  tagList.innerHTML = "";
-
-  if (tags.length === 0) {
-    const empty = document.createElement("span");
-    empty.className = "tag-empty";
-    empty.textContent = "タグはまだありません";
-    tagList.appendChild(empty);
-    return;
-  }
-
-  tags.forEach(tag => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "stream-tag";
-    button.textContent = tag;
-
-    if (selected.has(tag)) {
-      button.classList.add("selected");
-    }
-
-    button.setAttribute("aria-pressed", String(selected.has(tag)));
-
-    button.addEventListener("click", () => {
-      if (selected.has(tag)) {
-        selected.delete(tag);
-      } else {
-        selected.add(tag);
-      }
-
-      render();
-    });
-
-    tagList.appendChild(button);
-  });
-}
-
-
-/* =========================================
-   FILTER
-========================================= */
-
-function getFilteredData() {
-  const keyword = searchWords[currentTab].trim().toLowerCase();
-  const selected = selectedTags[currentTab];
-
-  return streamData
-    .filter(item => item.type === currentTab)
-    .filter(item => {
-      if (!keyword) return true;
-
-      const searchableText = [
-        item.title,
-        item.speaker,
-        item.platform,
-        ...(item.tags || [])
-      ].join(" ").toLowerCase();
-
-      return searchableText.includes(keyword);
-    })
-    .filter(item => {
-      if (selected.size === 0) return true;
-
-      return [...selected].every(tag =>
-        (item.tags || []).includes(tag)
-      );
-    })
-    .sort((a, b) => {
-      const comparison = a.date.localeCompare(b.date);
-      return currentSort === "asc" ? comparison : -comparison;
-    });
-}
-
-
-/* =========================================
-   DATE FORMAT
-========================================= */
-
-function formatDate(date) {
-  const parts = date.split("-");
-  return `${parts[0]}.${parts[1]}.${parts[2]}`;
-}
-
-
-/* =========================================
-   CREATE RECORD
-========================================= */
-
-function createRecord(item) {
-  const article = document.createElement("article");
-  article.className = "stream-card";
-
-  const top = document.createElement("div");
-  top.className = "stream-card-top";
-
-  const date = document.createElement("span");
-  date.className = "stream-date";
-  date.textContent = formatDate(item.date);
-
-  const platform = document.createElement("span");
-  platform.className = "stream-platform";
-  platform.textContent = item.platform || "";
-
-  top.append(date, platform);
-
-  const title = document.createElement("h2");
-  title.className = "stream-card-title";
-  title.textContent = item.title;
-
-  const speaker = document.createElement("p");
-  speaker.className = "stream-speaker";
-
-  const speakerLabel = document.createElement("span");
-  speakerLabel.textContent =
-    currentTab === "nyan" ? "STREAMER" : "SPEAKER";
-
-  const speakerName = document.createElement("strong");
-  speakerName.textContent = item.speaker || "不明";
-
-  speaker.append(speakerLabel, speakerName);
-
-  const tags = document.createElement("div");
-  tags.className = "stream-card-tags";
-
-  (item.tags || []).forEach(tag => {
-    const tagButton = document.createElement("button");
-    tagButton.type = "button";
-    tagButton.className = "stream-card-tag";
-    tagButton.textContent = `#${tag}`;
-
-    tagButton.addEventListener("click", () => {
-      selectedTags[currentTab].add(tag);
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    tags.appendChild(tagButton);
-  });
-
-  article.append(top, title, speaker, tags);
-
-  if (item.url) {
-    const link = document.createElement("a");
-    link.className = "stream-open";
-    link.href = item.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "WATCH STREAM ↗";
-    article.appendChild(link);
-  }
-
-  return article;
-}
-
-
-/* =========================================
-   RENDER
-========================================= */
-
-function render() {
-  renderTags();
-
-  resultCategory.textContent =
-    currentTab === "nyan" ? "NYAN STREAM" : "ABOUT NYAN";
-
-  const filtered = getFilteredData();
-
-  resultCount.textContent = `${filtered.length} RECORDS`;
-
-  streamList.innerHTML = "";
-
-  if (filtered.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "stream-empty";
-
-    const mark = document.createElement("span");
-    mark.className = "stream-empty-mark";
-    mark.textContent = "NO RECORDS";
-
-    const message = document.createElement("p");
-    message.textContent = streamData.some(
-      item => item.type === currentTab
-    )
-      ? "条件に一致する配信記録はありません。"
-      : "配信記録はまだ登録されていません。";
-
-    empty.append(mark, message);
-    streamList.appendChild(empty);
-    return;
-  }
-
-  filtered.forEach(item => {
-    streamList.appendChild(createRecord(item));
-  });
-}
-
-
-/* =========================================
-   INITIALIZE
-========================================= */
-
-render();
-
-</script>
-
+  <main class="stream-page">
+
+    <header class="site-header">
+      <div class="brand">NYAN ARCHIVE</div>
+      <a class="home-link" href="index.html">HOME</a>
+    </header>
+
+    <section class="stream-heading">
+      <p class="section-label">NYAN ARCHIVE</p>
+      <h1>STREAM ARCHIVE</h1>
+      <p>配信記録を検索・閲覧できます。</p>
+    </section>
+
+    <nav class="stream-tabs">
+      <button class="stream-tab active" data-type="nyan">NYAN STREAM</button>
+      <button class="stream-tab" data-type="about">ABOUT NYAN</button>
+    </nav>
+
+    <section class="stream-controls">
+      <input
+        type="search"
+        id="stream-search"
+        placeholder="キーワードで検索"
+      >
+
+      <select id="stream-person">
+        <option value="">すべての配信者</option>
+      </select>
+
+      <select id="stream-sort">
+        <option value="newest">新しい順</option>
+        <option value="oldest">古い順</option>
+      </select>
+
+      <div class="stream-tag-heading">TAG</div>
+      <div id="stream-tags" class="stream-tags"></div>
+    </section>
+
+    <section id="stream-list" class="stream-list">
+      <p class="stream-empty">配信記録を読み込み中...</p>
+    </section>
+
+  </main>
+
+  <script type="module" src="stream.js"></script>
 </body>
 </html>
