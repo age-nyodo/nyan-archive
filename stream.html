@@ -8,46 +8,101 @@
 </head>
 
 <body>
-  <main class="stream-page">
+  <main>
 
-    <header class="site-header">
+    <header>
       <div class="brand">NYAN ARCHIVE</div>
       <a class="home-link" href="index.html">HOME</a>
     </header>
 
-    <section class="stream-heading">
-      <p class="section-label">NYAN ARCHIVE</p>
-      <h1>STREAM ARCHIVE</h1>
-      <p>配信記録を検索・閲覧できます。</p>
-    </section>
+    <h1 class="profile-title">STREAM ARCHIVE</h1>
 
-    <nav class="stream-tabs">
-      <button class="stream-tab active" data-type="nyan">NYAN STREAM</button>
-      <button class="stream-tab" data-type="about">ABOUT NYAN</button>
-    </nav>
+    <p class="stream-intro">
+      Nyanの配信と、Nyanについて語られた配信の記録。
+    </p>
 
-    <section class="stream-controls">
+    <!-- 配信の種類 -->
+    <div class="stream-tabs">
+      <button class="stream-tab active" data-type="nyan" type="button">
+        NYAN STREAM
+      </button>
+      <button class="stream-tab" data-type="about" type="button">
+        ABOUT NYAN
+      </button>
+    </div>
+
+    <!-- 検索エリア -->
+    <section class="stream-search">
+
+      <label class="stream-search-label" for="stream-search">
+        KEYWORD SEARCH
+      </label>
+
       <input
         type="search"
         id="stream-search"
-        placeholder="キーワードで検索"
+        class="stream-search-input"
+        placeholder="タイトル・配信者・タグなど"
       >
 
-      <select id="stream-person">
-        <option value="">すべての配信者</option>
-      </select>
+      <!-- 配信者選択 -->
+      <div id="stream-person-wrap" style="display:none; margin-top:18px;">
+        <label class="stream-search-label" for="stream-person">
+          STREAMER
+        </label>
+        <select id="stream-person" class="stream-search-input">
+          <option value="">すべての配信者</option>
+        </select>
+      </div>
 
-      <select id="stream-sort">
-        <option value="newest">新しい順</option>
-        <option value="oldest">古い順</option>
-      </select>
+      <!-- タグ -->
+      <div class="stream-filter-heading">
+        <span>TAG FILTER</span>
+        <button class="clear-tags" id="clear-tags" type="button">
+          CLEAR
+        </button>
+      </div>
 
-      <div class="stream-tag-heading">TAG</div>
-      <div id="stream-tags" class="stream-tags"></div>
+      <div id="stream-tags" class="stream-tag-list">
+        <span class="tag-empty">タグはありません</span>
+      </div>
+
+      <!-- 並び替え -->
+      <div class="stream-sort-row">
+        <span class="stream-sort-label">SORT</span>
+
+        <div class="sort-buttons">
+          <button
+            class="sort-button active"
+            data-sort="newest"
+            type="button"
+          >
+            NEWEST
+          </button>
+
+          <button
+            class="sort-button"
+            data-sort="oldest"
+            type="button"
+          >
+            OLDEST
+          </button>
+        </div>
+      </div>
+
     </section>
 
+    <!-- 検索結果 -->
+    <div class="stream-result-heading">
+      <span id="stream-result-title">NYAN STREAM</span>
+      <span id="stream-count">0 RECORDS</span>
+    </div>
+
     <section id="stream-list" class="stream-list">
-      <p class="stream-empty">配信記録を読み込み中...</p>
+      <div class="stream-empty">
+        <span class="stream-empty-mark">NO RECORDS</span>
+        <p>配信記録はまだありません。</p>
+      </div>
     </section>
 
   </main>
