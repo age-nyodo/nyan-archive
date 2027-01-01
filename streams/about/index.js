@@ -1,5 +1,5 @@
 import attoStreams from "./atto.js";
-import dorisStreams from "./dolisu.js";
+import dolisusStreams from "./dolisu.js";
 
 const aboutStreams = [
   ...attoStreams,
