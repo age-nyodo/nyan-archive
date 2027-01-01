@@ -1,35 +1,30 @@
 import nyanStreams from "./streams/nyan.js";
 import aboutStreams from "./streams/about/index.js";
 
-// 現在選択中のタブ
 let currentType = "nyan";
-
-// 選択中のタグ
 let selectedTags = [];
 
-// HTML要素
 const tabs = document.querySelectorAll(".stream-tab");
 const searchInput = document.getElementById("stream-search");
 const personSelect = document.getElementById("stream-person");
-const sortSelect = document.getElementById("stream-sort");
+const personWrap = document.getElementById("stream-person-wrap");
 const tagContainer = document.getElementById("stream-tags");
+const sortButtons = document.querySelectorAll(".sort-button");
+const clearTagsButton = document.getElementById("clear-tags");
 const streamList = document.getElementById("stream-list");
+const resultTitle = document.getElementById("stream-result-title");
+const streamCount = document.getElementById("stream-count");
 
-// 日付を表示用に整える
-function formatDate(date) {
-  if (!date) return "";
+let currentSort = "newest";
 
-  return date.replaceAll("-", ".");
-}
-
-// 現在のタブに応じた配信データ
+// 現在の配信データ
 function getCurrentStreams() {
   return currentType === "nyan"
     ? nyanStreams
     : aboutStreams;
 }
 
-// 配信者の選択肢を作る
+// 配信者の選択肢
 function createPersonOptions() {
   const people = [
     ...new Set(
@@ -37,7 +32,7 @@ function createPersonOptions() {
         .map(stream => stream.speaker)
         .filter(Boolean)
     )
-  ];
+  ].sort((a, b) => a.localeCompare(b, "ja"));
 
   personSelect.innerHTML =
     '<option value="">すべての配信者</option>';
@@ -50,7 +45,7 @@ function createPersonOptions() {
   });
 }
 
-// タグ一覧を作る
+// タグ一覧
 function createTagButtons(streams) {
   const tags = [
     ...new Set(
@@ -60,6 +55,14 @@ function createTagButtons(streams) {
 
   tagContainer.innerHTML = "";
 
+  if (tags.length === 0) {
+    const empty = document.createElement("span");
+    empty.className = "tag-empty";
+    empty.textContent = "タグはまだありません";
+    tagContainer.appendChild(empty);
+    return;
+  }
+
   tags.forEach(tag => {
     const button = document.createElement("button");
 
@@ -68,13 +71,13 @@ function createTagButtons(streams) {
     button.textContent = tag;
 
     if (selectedTags.includes(tag)) {
-      button.classList.add("active");
+      button.classList.add("selected");
     }
 
     button.addEventListener("click", () => {
       if (selectedTags.includes(tag)) {
         selectedTags = selectedTags.filter(
-          selected => selected !== tag
+          item => item !== tag
         );
       } else {
         selectedTags.push(tag);
@@ -87,14 +90,90 @@ function createTagButtons(streams) {
   });
 }
 
-// 配信記録を表示する
-function renderStreams() {
-  const keyword = searchInput.value
-    .trim()
-    .toLowerCase();
+// 日付表示
+function formatDate(date) {
+  if (!date) return "";
 
+  return date.replaceAll("-", ".");
+}
+
+// 配信カード
+function createStreamCard(stream) {
+  const card = document.createElement("article");
+  card.className = "stream-card";
+
+  const top = document.createElement("div");
+  top.className = "stream-card-top";
+
+  const date = document.createElement("span");
+  date.className = "stream-date";
+  date.textContent = formatDate(stream.date);
+
+  const platform = document.createElement("span");
+  platform.className = "stream-platform";
+  platform.textContent = stream.platform || "";
+
+  top.append(date, platform);
+
+  const title = document.createElement("h2");
+  title.className = "stream-card-title";
+  title.textContent = stream.title || "無題";
+
+  const speaker = document.createElement("div");
+  speaker.className = "stream-speaker";
+
+  const speakerLabel = document.createElement("span");
+  speakerLabel.textContent = "STREAMER";
+
+  const speakerName = document.createElement("strong");
+  speakerName.textContent =
+    currentType === "nyan"
+      ? "Nyan"
+      : stream.speaker || "不明";
+
+  speaker.append(speakerLabel, speakerName);
+
+  const tags = document.createElement("div");
+  tags.className = "stream-card-tags";
+
+  (stream.tags || []).forEach(tag => {
+    const tagButton = document.createElement("button");
+
+    tagButton.type = "button";
+    tagButton.className = "stream-card-tag";
+    tagButton.textContent = tag;
+
+    tagButton.addEventListener("click", () => {
+      if (!selectedTags.includes(tag)) {
+        selectedTags.push(tag);
+      }
+
+      renderStreams();
+    });
+
+    tags.appendChild(tagButton);
+  });
+
+  card.append(top, title, speaker, tags);
+
+  if (stream.url) {
+    const link = document.createElement("a");
+    link.className = "stream-open";
+    link.href = stream.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "WATCH STREAM ↗";
+
+    card.appendChild(link);
+  }
+
+  return card;
+}
+
+// 配信記録の表示
+function renderStreams() {
+  const keyword = searchInput.value.trim().toLowerCase();
   const person = personSelect.value;
-  const sort = sortSelect.value;
 
   let streams = [...getCurrentStreams()];
 
@@ -115,14 +194,14 @@ function renderStreams() {
     });
   }
 
-  // 配信者で絞り込み
+  // 配信者検索
   if (currentType === "about" && person) {
     streams = streams.filter(
       stream => stream.speaker === person
     );
   }
 
-  // タグで絞り込み（選択したタグをすべて含む）
+  // タグ検索
   if (selectedTags.length > 0) {
     streams = streams.filter(stream =>
       selectedTags.every(tag =>
@@ -131,82 +210,55 @@ function renderStreams() {
     );
   }
 
-  // 日付順に並び替え
+  // 並び替え
   streams.sort((a, b) => {
     const comparison = (a.date || "").localeCompare(
       b.date || ""
     );
 
-    return sort === "newest"
+    return currentSort === "newest"
       ? -comparison
       : comparison;
   });
 
-  // 表示を更新
+  // タグを更新
+  createTagButtons(getCurrentStreams());
+
+  // 件数を更新
+  streamCount.textContent = `${streams.length} RECORDS`;
+
+  // 一覧タイトル
+  resultTitle.textContent =
+    currentType === "nyan"
+      ? "NYAN STREAM"
+      : "ABOUT NYAN";
+
+  // 一覧を更新
   streamList.innerHTML = "";
 
   if (streams.length === 0) {
-    const empty = document.createElement("p");
+    const empty = document.createElement("div");
     empty.className = "stream-empty";
-    empty.textContent = "該当する配信記録はありません。";
+
+    const mark = document.createElement("span");
+    mark.className = "stream-empty-mark";
+    mark.textContent = "NO RECORDS";
+
+    const message = document.createElement("p");
+    message.textContent =
+      "該当する配信記録はありません。";
+
+    empty.append(mark, message);
     streamList.appendChild(empty);
     return;
   }
 
   streams.forEach(stream => {
-    const card = document.createElement("article");
-    card.className = "stream-card";
-
-    const date = document.createElement("p");
-    date.className = "stream-date";
-    date.textContent = formatDate(stream.date);
-
-    const title = document.createElement("h2");
-    title.className = "stream-title";
-    title.textContent = stream.title || "無題";
-
-    const speaker = document.createElement("p");
-    speaker.className = "stream-speaker";
-    speaker.textContent =
-      currentType === "about"
-        ? stream.speaker || ""
-        : "Nyan";
-
-    const platform = document.createElement("span");
-    platform.className = "stream-platform";
-    platform.textContent = stream.platform || "";
-
-    const info = document.createElement("div");
-    info.className = "stream-info";
-    info.append(speaker, platform);
-
-    const tags = document.createElement("div");
-    tags.className = "stream-card-tags";
-
-    (stream.tags || []).forEach(tag => {
-      const tagLabel = document.createElement("span");
-      tagLabel.className = "stream-card-tag";
-      tagLabel.textContent = tag;
-      tags.appendChild(tagLabel);
-    });
-
-    card.append(date, title, info, tags);
-
-    if (stream.url) {
-      const link = document.createElement("a");
-      link.className = "stream-link";
-      link.href = stream.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "配信を見る";
-      card.appendChild(link);
-    }
-
-    streamList.appendChild(card);
+    streamList.appendChild(createStreamCard(stream));
   });
 }
 
-// タブを切り替える
+// タブ切り替え
 tabs.forEach(tab => {
   tab.addEventListener("click", () => {
     currentType = tab.dataset.type;
@@ -217,21 +269,44 @@ tabs.forEach(tab => {
     });
 
     personSelect.value = "";
-    personSelect.style.display =
-      currentType === "about" ? "" : "none";
+    personWrap.style.display =
+      currentType === "about" ? "block" : "none";
 
     renderStreams();
   });
 });
 
-// 検索・並び替え
+// キーワード検索
 searchInput.addEventListener("input", renderStreams);
-personSelect.addEventListener("change", renderStreams);
-sortSelect.addEventListener("change", renderStreams);
 
-// 初期表示
+// 配信者検索
+personSelect.addEventListener("change", renderStreams);
+
+// 並び替え
+sortButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    currentSort = button.dataset.sort;
+
+    sortButtons.forEach(item => {
+      item.classList.toggle(
+        "active",
+        item === button
+      );
+    });
+
+    renderStreams();
+  });
+});
+
+// タグ選択解除
+clearTagsButton.addEventListener("click", () => {
+  selectedTags = [];
+  renderStreams();
+});
+
+// 初期設定
 createPersonOptions();
 
-personSelect.style.display = "none";
+personWrap.style.display = "none";
 
 renderStreams();
