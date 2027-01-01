@@ -1,9 +1,9 @@
 import attoStreams from "./atto.js";
-import dorisStreams from "./doris.js";
+import dorisStreams from "./dolisu.js";
 
 const aboutStreams = [
   ...attoStreams,
-  ...dorisStreams
+  ...dolisuStreams
 ];
 
 export default aboutStreams;
