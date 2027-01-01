@@ -1,4 +1,4 @@
-const dorisStreams = [
+const dolisuStreams = [
   /*
   {
     date: "2026-12-31",
@@ -11,4 +11,4 @@ const dorisStreams = [
   */
 ];
 
-export default dorisStreams;
+export default dolisuStreams;
